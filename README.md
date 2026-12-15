@@ -34,4 +34,4 @@ npm run start
 2. In Blender, open `blender/build.py` in the Scripting tab and press Run. It only touches the scene called "Rapido74".
 3. Run `npm run car` to compress it for the web.
 
-Objects are named `system__position__piece`. How each piece flies out, the camera angles and the scroll chapters are in `src/lib/story.ts`.
+Objects are named `system__position__piece`. How each piece flies out, and the camera angles, are in `src/lib/story.ts`.

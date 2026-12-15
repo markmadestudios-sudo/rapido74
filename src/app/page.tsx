@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { CarStory } from "@/components/CarStory";
+import { CarHero } from "@/components/CarHero";
 import { BookingForm } from "@/components/BookingForm";
 import { ReviewStack, Services, Stats, Team } from "@/components/Sections";
 import { Reveal, ScrubText, TextReveal } from "@/components/fx";
@@ -8,7 +8,7 @@ import { Reveal, ScrubText, TextReveal } from "@/components/fx";
 export default function Home() {
   return (
     <>
-      <CarStory />
+      <CarHero />
 
       <section className="sec sec-say">
         <ScrubText text="Te enseñamos la pieza. Te damos el precio. Y entonces decides tú." />

@@ -40,7 +40,7 @@ def mk(name, verts, faces, mats, fm=None, smooth=True, parent=None, sharp=None):
     return ob
 
 def recalc(ob, flip=False):
-    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     if flip: bmesh.ops.reverse_faces(bm, faces=bm.faces)
     bm.to_mesh(ob.data); bm.free(); return ob
@@ -109,13 +109,13 @@ def mat(name, col, rough=.5, metal=0., coat=0., alpha=1., emit=0.):
     m.use_backface_culling = False; M[name] = m
 
 def make_materials():
-    mat("paint", (.80, .81, .82), .38, 0, 1)
+    mat("paint", (.70, .71, .72), .42, 0, 1)
     mat("glass", (.012, .016, .022), .03, 0, 0, .62)
     mat("lens", (.10, .12, .15), .02, 0, 0, .14)
-    mat("redlens", (.42, .006, .01), .08, 0, 1)
+    mat("redlens", (.26, .003, .008), .12, 0, 1)
     mat("black", (.008, .009, .011), .12, 0, 1)
     mat("plastic", (.018, .02, .024), .6)
-    mat("gap", (.004, .004, .005), .9)
+    mat("gap", (.004, .004, .005), .85)
     mat("chrome", (.82, .84, .86), .1, 1)
     mat("alu", (.62, .64, .67), .28, 1)
     mat("cast", (.34, .36, .39), .5, .85)
@@ -123,7 +123,9 @@ def make_materials():
     mat("rubber", (.013, .013, .015), .82)
     mat("leather", (.23, .012, .018), .46)
     mat("led", (1, 1, 1), .3, 0, 0, 1, 3)
-    mat("redled", (1, .03, .03), .3, 0, 0, 1, 2)
+    mat("redled", (1, .012, .02), .3, 0, 0, 1, 1.3)
+    mat("eye", (.10, .13, .18), .04, .6, 1)
+    mat("barrel", (.16, .17, .19), .38, .9)
     mat("plate", (.85, .86, .87), .4)
     mat("copper", (.75, .36, .17), .35, 1)
     mat("spring", (.35, .02, .025), .35, .2, .6)
@@ -135,9 +137,9 @@ FA, RA, WZ, WR, AR = 1.452, -1.299, .334, .334, .372      # axles, wheel centre 
 
 zs_ = cub([(-2.32, .945), (-1.9, .965), (-1.3, .965), (-.5, .935), (.3, .91), (.9, .885), (1.4, .858), (1.85, .815), (2.1, .785), (2.32, .755)])
 zb_ = cub([(-2.32, .30), (-1.9, .235), (-1.2, .17), (0, .165), (1.2, .165), (1.9, .18), (2.32, .205)])
-wt_ = cub([(0, .935), (.07, .968), (.22, .982), (.45, .998), (.62, .992), (.76, .979), (.82, .992), (.87, .984), (.94, .958), (1, .905)])
+wt_ = cub([(0, .925), (.05, .958), (.12, .977), (.17, .974), (.30, .976), (.50, .987), (.68, .985), (.775, .976), (.818, .996), (.85, .990), (.93, .957), (1, .905)])
 lf_ = cub([(0, .955), (.12, .985), (.3, 1.0), (.55, .996), (.75, .986), (.88, .968), (1, .925)])
-lr_ = cub([(0, .95), (.18, .985), (.42, 1.0), (.6, .990), (.78, .985), (.92, .992), (1, .975)])
+lr_ = cub([(0, .95), (.16, .984), (.36, 1.0), (.50, .992), (.56, .980), (.72, .979), (.86, .986), (.95, 1.003), (1, .985)])
 hc_ = cub([(-2.32, .03), (-1.7, .055), (-1, .07), (.6, .10), (1.2, .098), (1.7, .085), (2.1, .06), (2.32, .03)])
 
 def swell(x):
@@ -198,7 +200,7 @@ def stations(N):
 def flank():
     """Half body (y >= 0) as bmesh, wheel arches trimmed exactly, then mirrored and welded."""
     st = stations(230)
-    ts = [0, .03, .07, .13, .2, .28, .36, .44, .52, .6, .66, .71, .75, .78, .805, .825, .845, .865, .885, .91, .935, .96, .98, 1]
+    ts = [0, .025, .05, .08, .10, .12, .14, .17, .22, .28, .36, .44, .50, .53, .56, .60, .66, .71, .745, .77, .785, .80, .812, .824, .838, .855, .875, .90, .925, .95, .97, .985, 1]
     rs = [.985, .965, .94, .91, .87, .82, .76, .69, .61, .52, .42, .32, .21, .1, 0]
     bm = bmesh.new(); G = []
     for q in st:
@@ -230,7 +232,7 @@ def flank():
         rim = [e for e in bm.edges if e.is_boundary and e.verts[0] in cut and e.verts[1] in cut]
         mp = {}
         for v in {v for e in rim for v in e.verts}:     # rolled fender lip
-            o = v.co; mp[v] = [bm.verts.new(o), bm.verts.new((cx+(o.x-cx)*.985, o.y-.012, WZ+(o.z-WZ)*.985)), bm.verts.new((cx+(o.x-cx)*.985, o.y-.07, WZ+(o.z-WZ)*.985))]
+            o = v.co; mp[v] = [bm.verts.new(o), bm.verts.new((cx+(o.x-cx)*.985, o.y-.012, WZ+(o.z-WZ)*.985)), bm.verts.new((cx+(o.x-cx)*.985, o.y-.028, WZ+(o.z-WZ)*.985))]
         for e in rim:
             a, b = e.verts
             for k in (0, 1): bm.faces.new((mp[a][k], mp[b][k], mp[b][k+1], mp[a][k+1]))
@@ -253,7 +255,7 @@ def greenhouse():
     bx = cub(list(zip(uC, [.735, .41, .02, -.42, -.90, -1.28, -1.62])))
     def B(u): x = bx(u); y = belt_y(x); return Vector((x, y, cap(x, y)-.004))
     us = sorted(set([round(v, 4) for v in np.linspace(0, 1, 79)] + [.06, .36, .375, .645, .66, .505, .545, .80, .975]))
-    sv = [0, .1, .2, .3, .4, .5, .6, .7, .78, .85, .90, .935, .97, 1]; qv = [.05, .10, .15, .3, .45, .6, .72, .82, .90, 1]
+    sv = [0, .1, .2, .3, .4, .5, .6, .7, .78, .85, .90, .935, .97, 1]; qv = [.05, .10, .15, .3, .45, .6, .72, .84, .945, 1]
     rows = []
     for u in us:
         c, r, b = C(u), R(u), B(u); row = []
@@ -288,6 +290,17 @@ def greenhouse():
     low = [g(i, nv-2, .005) for i in range(i0, i1+1)]; top = [g(i, ns+2) for i in range(i0, i1+1)]
     back = [g(i1, j) for j in range(ns+2, nv-1)]
     obs.append(mk("shell_trim", *both(join([tube(low, .0055, 6), tube(top, .0045, 6), tube(back, .0045, 6)])), "chrome"))
+    iu = lambda u: min(range(len(us)), key=lambda k: abs(us[k]-u))
+    for nm, (j0, j1), sg in (("a", (0, 6), 1), ("b", (1, 7), -1)):
+        row = [Vector(A[iu(.055+.012*k/8), 0])*0+Vector((A[iu(.06), j][0], sg*A[iu(.06), j][1], A[iu(.06), j][2]))+Vector((.006, 0, .011)) for k, j in enumerate(range(j0, j1+1))]
+        obs.append(mk("shell_wiper_"+nm, *join([tube(row, .0055, 6), tube([row[len(row)//2]+Vector((0, 0, .004)), row[-1 if sg > 0 else 0]+Vector((.05, 0, .004))], .0045, 6)]), "plastic"))
+    obs.append(mk("shell_cabin_mirror", *join([rbox((.018, .23, .062), .008, (.40, 0, 1.115)), tube([(.41, 0, 1.13), (.45, 0, 1.175)], .006, 6)]), "black"))
+    fin = []; n = 20
+    for t in (-.35, 0, .25, .5, .7, .85, .95, 1):       # shark-fin aerial
+        x0, x1 = -.66-.125*max(t, 0)**.8, -.835-.004*t; w = .019*(1-max(t, 0)**1.6*.82)
+        for k in range(n):
+            a = TAU*k/n; c = math.cos(a); x = (x0+x1)/2+(x0-x1)/2*c; fin.append(Vector((x, w*math.sin(a)*(1-.45*c), np.interp(x, [-.88, -.36], [1.318, 1.372])+.006+.050*t)))
+    obs.append(mk("shell_fin", fin, [(i*n+k, i*n+(k+1) % n, (i+1)*n+(k+1) % n, (i+1)*n+k) for i in range(7) for k in range(n)]+[tuple(range(7*n, 8*n))], "paint"))
     return obs, A, us
 
 # ------------------------------------------------------------------ things laid on the surface
@@ -339,17 +352,28 @@ def details():
     mir = lambda line: [(-p[0], p[1]) for p in line]
     # ---- panel gaps
     gaps = []
-    dl = [(.70, .88), (.69, .6), (.64, .34), (.60, .235)]; dr = bez((-.66, .925), (-.70, .60), (-.80, .42))+bez((-.80, .42), (-.85, .28), (-.74, .235))
-    gaps += [drape(dl, side), drape(dr, side), drape([(.60, .235), (-.74, .235)], side)]
-    gaps.append(drape(bez((1.99, .735), (1.93, .62), (1.815, .46)), side))                    # front bumper to wing
+    dl = bez((.705, .905), (.69, .62), (.655, .38), 16)+bez((.655, .38), (.635, .25), (.56, .222), 10)
+    dr = bez((-.68, .955), (-.70, .72), (-.775, .50), 16)+bez((-.775, .50), (-.87, .26), (-.70, .222), 14)
+    gaps += [drape(dl, side), drape(dr, side), drape([(.56, .222), (-.70, .222)], side)]
+    gaps.append(drape(bez((1.99, .735), (1.93, .62), (1.815, .46))[3:], side))                    # front bumper to wing
     gaps.append(drape(bez((-2.0, .80), (-1.85, .70), (-1.665, .40)), side))                   # rear bumper
-    gaps.append(drape([(-1.02+.072*math.cos(a), .80+.06*math.sin(a)) for a in np.linspace(0, TAU, 28)][:-1], lambda x, z: side(x-.42, z), closed=True, d=.05))
-    hood = [(x, ring(x)[0]*.93) for x in np.linspace(.78, 1.98, 26)]
-    gaps.append(drape(hood, top)); lid = [(x, ring(x)[0]*.86) for x in np.linspace(-1.68, -2.12, 12)]; gaps.append(drape(lid, top))
-    g = both(join([tube(p, .0032, 5) for p in gaps]))
-    nose = [(y, 0) for y in np.linspace(-hood[-1][1], hood[-1][1], 40)]
-    nx = lambda y, _: Vector((1.98+.135*(1-(abs(y)/hood[-1][1])**2.6), y, cap(1.98+.135*(1-(abs(y)/hood[-1][1])**2.6), y)))
-    g = join([g, tube([nx(*p)+Vector((0, 0, .001)) for p in nose], .0032, 5), tube(drape([(-.72, .865), (.72, .865)], end, args=(-1,)), .0032, 5)])
+    cap_ = drape(rounded([(-1.515, .838), (-1.405, .838), (-1.405, .748), (-1.515, .748)], .03), side, closed=True, d=.01)
+    yh = lambda x: ring(x)[0]*.93
+    nx = lambda y: 1.985+.125*(1-(abs(y)/yh(1.98))**2.4)
+    hs = [(x, yh(x)) for x in np.linspace(.80, 1.80, 24)]; ye = yh(1.98)-.17
+    hc = bez(hs[-1], (1.995, yh(1.97)), (nx(ye), ye), 14)
+    gaps.append(drape(hs+hc, top)); gaps.append(drape([(x, ring(x)[0]*.86) for x in np.linspace(-1.68, -2.14, 12)], top))
+    from mathutils.bvhtree import BVHTree
+    skin = COL.objects["shell_paint"].data; tree = BVHTree.FromPolygons([v.co for v in skin.vertices], [p.vertices for p in skin.polygons])
+    def snap(line, closed=False):       # lay the seam on the real mesh, so it never dips under a facet
+        line = line+line[:1] if closed else line; out = []
+        for a, b in zip(line, line[1:]):
+            m = max(1, int((b-a).length/.008)); out += [a.lerp(b, k/m) for k in range(m)]
+        if not closed: out.append(line[-1])
+        return [tree.find_nearest(p)[0] for p in out]
+    g = both(join([tube(snap(p), .0023, 6) for p in gaps]))
+    g = join([g, tube([Vector((p.x, -p.y, p.z)) for p in snap(cap_, True)], .0018, 6, True)])       # fuel flap, right side only
+    g = join([g, tube(snap(drape([(nx(y), y) for y in np.linspace(-ye, ye, 40)], top)), .0023, 6), tube(snap(drape([(-.74, .872), (.74, .872)], end, args=(-1,))), .0025, 6)])
     add("gaps", g, "gap")
     # ---- black cowl and parcel shelf: cover the edge of the body under the glass
     for nm, fn, d in (("cowl", cowl, -.19), ("shelf", tail, .19)):
@@ -359,15 +383,15 @@ def details():
         add(nm, (V, [(i*7+j, i*7+j+1, (i+1)*7+j+1, (i+1)*7+j) for i in range(40) for j in range(6)]), "plastic")
     # ---- single-frame grille
     G = rounded([(-.30, .705), (.30, .705), (.345, .655), (.265, .275), (.235, .250), (-.235, .250), (-.265, .275), (-.345, .655)], .05, 6)
-    add("grille_bed", patch(G, end, .004, .05), "gap")
-    add("grille_frame", tube(drape(G, end, .012, closed=True, d=.04), .011, 8, True), "chrome")
+    add("grille_bed", patch(G, end, .006, .025), "gap")
+    add("grille_frame", tube(drape(G, end, .012, closed=True, d=.03), .0085, 10, True), "chrome")
     halfw = lambda z: np.interp(z, [.25, .275, .655, .705], [.235, .262, .338, .30])
     bars = []
     for y in np.linspace(-.30, .30, 13):
         zz = [z for z in np.linspace(.262, .695, 16) if abs(y) < halfw(z)-.008]
         if len(zz) > 2:
-            for o in (-.006, .006): bars.append(tube([end(y+o, z)+Vector((.011, 0, 0)) for z in zz], .0036, 6))
-    add("grille_bars", join(bars), "chrome")
+            bars.append(tube([end(y, z)+Vector((.012, 0, 0)) for z in zz], .0062, 8))
+    add("grille_bars", join(bars), "black")
     add("grille_slats", join([tube([end(y, z)+Vector((.005, 0, 0)) for y in np.linspace(-halfw(z)+.01, halfw(z)-.01, 14)], .004, 5) for z in (.33, .42, .60, .66)]), "black")
     # ---- number plate, ours rather than a car maker's badge
     px = end(0, .50).x+.018
@@ -381,18 +405,17 @@ def details():
         o = bpy.data.objects.new("shell_platetext_"+nm, me); COL.objects.link(o); obs.append(o)
     # ---- lower intakes with fog lamps, splitter, diffuser
     I = rounded([(.425, .425), (.70, .450), (.735, .40), (.70, .285), (.44, .262), (.405, .30)], .03)
-    add("intake", both(patch(I, end, .004, .05)), "gap")
+    add("intake", both(patch(I, end, .006, .02)), "gap")
     add("intake_edge", both(tube(drape(I, end, .006, closed=True, d=.04), .007, 6, True)), "paint")
     add("intake_slats", both(join([tube([end(y, z)+nrm(end, y, z)*.008 for y in np.linspace(.43, .70, 12)], .0035, 5) for z in (.305, .335, .365, .395)])), "black")
     fp, fn_ = end(.62, .365), nrm(end, .62, .365); q = fn_.to_track_quat("Y", "Z").to_matrix()
-    fog = lathe([(.0, .012), (.034, .012), (.037, .018), (.047, .020), (.052, .012), (.052, -.01)], 32)
-    add("fog", both(([q @ v+fp for v in fog[0]], fog[1])), "chrome")
-    add("splitter", tube([end(y, .222)+nrm(end, y, .222)*.004 for y in np.linspace(-.80, .80, 50)], .012, 8), "alu")
+    fog = lathe([(.037, .004), (.039, .011), (.045, .012), (.049, .004)], 36); add("fog", both(([q @ v+fp for v in fog[0]], fog[1])), "chrome")
+    fl_ = lathe([(0, .011), (.018, .010), (.032, .007), (.038, .003)], 36); add("fog_glass", both(([q @ v+fp for v in fl_[0]], fl_[1])), "eye")
+    add("splitter", tube([end(y, .222)+nrm(end, y, .222)*.004 for y in np.linspace(-.80, .80, 50)], .0085, 8), "black")
     D = rounded([(-.62, .43), (.62, .43), (.58, .315), (-.58, .315)], .03)
     add("diffuser", patch(D, end, .004, .06, (-1,)), "plastic")
     add("diffuser_fins", join([rbox((.05, .008, .10), .003, (end(y, .37, -1).x-.012, y, .37)) for y in (-.3, -.1, .1, .3)]), "black")
     # ---- sills, door handles, mirrors
-    add("sill", both(tube([side(x, .20)+Vector((0, .004, 0)) for x in np.linspace(1.02, -.88, 40)], .017, 8)), "paint")
     h = side(-.50, .765); hb = rbox((.215, .026, .030), .012, h+Vector((0, .026, 0)), 4)
     add("handle", both(join([hb, rbox((.03, .03, .022), .006, h+Vector((.085, .008, 0))), rbox((.03, .03, .022), .006, h+Vector((-.085, .008, 0)))])), "paint", sharp=40)
     add("handle_cup", both(patch([(-.50+.085*math.cos(a), .765+.028*math.sin(a)) for a in np.linspace(0, TAU, 25)[:-1]], side, .0015, .04)), "plastic")
@@ -401,17 +424,18 @@ def details():
         ph = math.pi*i/12
         for j in range(24):
             th = TAU*j/24; x = .080*math.copysign(abs(math.cos(ph))**.8, math.cos(ph)); rad = math.sin(ph)**.55
-            sq = lambda v: math.copysign(abs(v)**.72, v); mV.append(Vector((.60+(x if x > 0 else x*.42)-.035*math.cos(th)*rad, .940+.112*rad*sq(math.cos(th)), 1.005+.064*rad*sq(math.sin(th))*(1-.16*math.cos(th)))))
+            sq = lambda v: math.copysign(abs(v)**.72, v); mV.append(Vector((.60+(x if x > 0 else x*.42)-.035*math.cos(th)*rad, .940+.112*rad*sq(math.cos(th)), 1.005+.058*rad*sq(math.sin(th))*(1-.16*math.cos(th)))))
     for i in range(12): mF += [(i*24+j, i*24+(j+1) % 24, (i+1)*24+(j+1) % 24, (i+1)*24+j) for j in range(24)]
     add("mirror", both((mV, mF)), "paint")
+    add("mirror_led", both(tube([(.60+.078-.030*k*k-.035*k, .94+.085*k, 1.002) for k in np.linspace(.15, 1, 10)], .0032, 6)), "led")
     add("mirror_glass", both(([Vector((.560-.028*math.cos(a)*k, .945+.095*k*math.cos(a), 1.005+.056*k*math.sin(a))) for k in (0.001, 1) for a in np.linspace(0, TAU, 25)[:-1]], [(j, (j+1) % 24, 24+(j+1) % 24, 24+j) for j in range(24)])), "black")
     add("mirror_arm", both(tube([(.60, .77, .925), (.60, .82, .945), (.60, .88, .965)], lambda t: .024-.006*t, 8)), "black")
     # ---- wheel-well liners and floor
     arc = [(a, math.cos(a), math.sin(a)) for a in np.linspace(-.35, math.pi+.35, 30)]
     lin = []
     for cx in (FA, RA):
-        V = [Vector((cx+AR*.99*c, y, max(.17, WZ+AR*.99*s))) for y in (.86, .56) for _, c, s in arc]; n = len(arc)
-        lin.append((V+[Vector((cx, .56, WZ))], [(i, i+1, n+i+1, n+i) for i in range(n-1)]+[(n+i, n+i+1, 2*n) for i in range(n-1)]))
+        V = [Vector((cx+AR*.99*c, y, max(.17, WZ+AR*.99*s))) for y in (.892, .56) for _, c, s in arc]; n = len(arc)
+        V = [Vector((cx+(p.x-cx)*.985, p.y, p.z)) for p in V]; lin.append((V+[Vector((cx, .56, WZ))], [(i, i+1, n+i+1, n+i) for i in range(n-1)]+[(n+i, n+i+1, 2*n) for i in range(n-1)]))
     add("liner", both(join(lin)), "gap")
     fl = [S(*q, 0) for q in stations(70)]; n = len(fl)
     add("floor", ([p*1 for p in fl]+[Vector((p.x, -p.y, p.z)) for p in fl], [(i, i+1, n+i+1, n+i) for i in range(n-1)]), "gap", smooth=False)
@@ -421,17 +445,16 @@ def lamps():
     """Head and tail lights: their own system so they can come off the car."""
     F, R = [], []
     H = rounded([(.395, .730), (.60, .755), (.755, .772), (.80, .745), (.775, .680), (.62, .625), (.43, .605), (.372, .655)], .022)
-    F.append(mk("lampf_bed", *both(patch(H, end, .003, .035)), "gap"))
-    F.append(mk("lampf_edge", *both(tube(drape(H, end, .004, closed=True, d=.03), .0042, 6, True)), "black"))
-    F.append(mk("lampf_lens", *both(patch(H, end, .017, .03, thick=.016)), "lens"))
-    eyes, rings, leds = [], [], []
-    for y, z, r in ((.505, .672, .034), (.635, .690, .030)):
-        p, q = end(y, z)+Vector((.004, 0, 0)), Vector((1, .12, 0)).to_track_quat("Y", "Z").to_matrix()
-        e = lathe([(0, .010), (r*.5, .0085), (r*.85, .004), (r, -.004)], 28); eyes.append(([q @ v+p for v in e[0]], e[1]))
-        g = lathe([(r, 0), (r+.002, .007), (r+.007, .007), (r+.011, -.004)], 28); rings.append(([q @ v+p for v in g[0]], g[1]))
-    low = [(.395, .628), (.50, .629), (.62, .640), (.70, .658), (.765, .688)]
-    for y, z in dense(low, .020): p = end(y, z); leds.append(([v+p+nrm(end, y, z)*.008 for v in rbox((.006, .010, .007), .002)[0]], rbox((.006, .010, .007), .002)[1]))
-    F += [mk("lampf_eye", *both(join(eyes)), "black"), mk("lampf_ring", *both(join(rings)), "chrome"), mk("lampf_led", *both(join(leds)), "led")]
+    F.append(mk("lampf_bed", *both(patch(H, end, .008, .018)), "gap"))
+    F.append(mk("lampf_edge", *both(tube(drape(H, end, .008, closed=True, d=.015), .0045, 6, True)), "black"))
+    F.append(mk("lampf_lens", *both(patch(H, end, .023, .022, thick=.022)), "lens"))
+    at = lambda vf, y, z, o=.009: ([nrm(end, y, z).to_track_quat("Y", "Z").to_matrix() @ v+end(y, z)+nrm(end, y, z)*o for v in vf[0]], vf[1])
+    eyes, rings = [], []
+    for y, z, r in ((.490, .668, .029), (.600, .690, .029), (.695, .708, .022)):
+        eyes.append(at(lathe([(0, .0095), (r*.45, .0088), (r*.8, .006), (r, .001)], 32), y, z)); rings.append(at(lathe([(r, .001), (r+.0015, .0065), (r+.0045, .0065), (r+.006, .001)], 32), y, z))
+    drl = [end(y, z)+nrm(end, y, z)*.014 for y, z in dense([(.398, .700), (.392, .655), (.405, .630), (.50, .626), (.61, .638), (.70, .656), (.765, .686)], .012)]
+    fins = [tube([end(y, z0+k*(y-.4))+nrm(end, y, z0)*.009 for y in np.linspace(.43, y1, 12)], .0022, 5) for z0, k, y1 in ((.712, .10, .76), (.645, .10, .72))]
+    F += [mk("lampf_eye", *both(join(eyes)), "eye"), mk("lampf_ring", *both(join(rings+fins)), "barrel"), mk("lampf_led", *both(tube(drl, .0042, 8)), "led")]
     T = rounded([(.46, .835), (.70, .862), (.865, .862), (.875, .80), (.82, .725), (.60, .715), (.45, .735)], .022)
     R.append(mk("lampr_body", *both(patch(T, end, .006, .035, (-1,), .006)), "redlens"))
     R.append(mk("lampr_edge", *both(tube(drape(T, end, .004, (-1,), True, .03), .0038, 6, True)), "black"))

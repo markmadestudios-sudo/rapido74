@@ -14,9 +14,9 @@ export type Pose = {
 };
 const on = (out = 1, spread = 1): Sys => ({ out, spread, glow: 0 });
 
-const closed: Pose = { yaw: 0.66, pitch: 0.12, span: 4.7, focus: [0, 0.6, 0], lift: 0, raise: 0, sys: {} };
+export const closedPose: Pose = { yaw: 0.66, pitch: 0.12, span: 4.7, focus: [0, 0.6, 0], lift: 0, raise: 0, sys: {} };
 
-/** One pose per system, used by the scroll story and when a part is tapped. */
+/** One pose per system, shown when that part is tapped. */
 export const partPose: Record<PartId, Pose> = {
   neumaticos: { yaw: 0.62, pitch: 0.14, span: 2.5, focus: [1.45, 0.42, 1.35], lift: 0, raise: 0, sys: { neumaticos: on(0.75) } },
   frenos: { yaw: 0.42, pitch: 0.16, span: 2.5, focus: [1.45, 0.45, 1.3], lift: 0, raise: 0, sys: { neumaticos: on(1.25, 0), frenos: on() } },
@@ -28,44 +28,12 @@ export const partPose: Record<PartId, Pose> = {
   interior: { yaw: 1.05, pitch: 0.24, span: 3.9, focus: [0, 1.3, 0], lift: 1.75, raise: 0, sys: { interior: on(0.45) } },
 };
 
-const everything: Pose = {
+export const openPose: Pose = {
   yaw: 0.8, pitch: 0.2, span: 6.2, focus: [0.1, 1.3, 0], lift: 1.9, raise: 0.25,
   sys: { motor: on(1, 0.8), frenos: on(0.9, 0.7), suspension: on(0.5, 0.6), escape: on(0.45, 0.6), bateria: on(1.1, 0.5), luces: on(0.9, 0.6), neumaticos: on(1, 0.6), interior: on(0.5, 0.6) },
 };
 
-export type Chapter = { id: string; part?: PartId; title: string; text: string; pose: Pose };
-export const chapters: Chapter[] = [
-  { id: "inicio", title: "", text: "", pose: closed },
-  { id: "frenos", part: "frenos", title: "Primero, que pare.", text: "Quitamos la rueda y medimos disco y pastillas delante de ti.", pose: partPose.frenos },
-  { id: "suspension", part: "suspension", title: "Que no bote.", text: "Muelle, amortiguador, rótulas. Cambiamos solo lo que está gastado.", pose: partPose.suspension },
-  { id: "motor", part: "motor", title: "El corazón, abierto.", text: "Correa, juntas, pistones. Te decimos qué falla antes de tocar nada.", pose: partPose.motor },
-  { id: "interior", part: "interior", title: "Que dentro se esté bien.", text: "Aire que enfría, filtro limpio y sin olores.", pose: partPose.interior },
-  { id: "escape", part: "escape", title: "Que pase la ITV.", text: "Lo subimos al elevador y buscamos la fuga.", pose: partPose.escape },
-  { id: "todo", title: "Pieza a pieza.", text: "Toca cualquiera y mira cómo la reparamos.", pose: everything },
-  { id: "listo", title: "Y de vuelta a la carretera.", text: "Reserva hoy. Un ruido pequeño nunca se arregla solo.", pose: { ...closed, yaw: -0.62 } },
-];
-
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-export const PARTS = Object.keys(partPose) as PartId[];
 export const ZERO: Sys = { out: 0, spread: 0, glow: 0 };
-
-/** Pose at scroll progress 0..1. Each chapter rests for a moment, then eases into the next. */
-export function poseAt(p: number): Pose {
-  const f = Math.min(Math.max(p, 0), 1) * (chapters.length - 1);
-  const i = Math.min(Math.floor(f), chapters.length - 2);
-  const u = Math.min(Math.max((f - i - 0.2) / 0.6, 0), 1);
-  const t = u * u * (3 - 2 * u);
-  const a = chapters[i].pose, b = chapters[i + 1].pose;
-  const sys: Pose["sys"] = {};
-  for (const id of PARTS) {
-    const x = a.sys[id] ?? ZERO, y = b.sys[id] ?? ZERO;
-    sys[id] = { out: mix(x.out, y.out, t), spread: mix(x.spread, y.spread, t), glow: 0 };
-  }
-  return {
-    yaw: mix(a.yaw, b.yaw, t), pitch: mix(a.pitch, b.pitch, t), span: mix(a.span, b.span, t), lift: mix(a.lift, b.lift, t), raise: mix(a.raise, b.raise, t),
-    focus: [mix(a.focus[0], b.focus[0], t), mix(a.focus[1], b.focus[1], t), mix(a.focus[2], b.focus[2], t)], sys,
-  };
-}
 
 /** Repair steps: look, take apart, replace (the new piece glows), put back together. */
 export function poseForStep(id: PartId, step: number): Pose {
