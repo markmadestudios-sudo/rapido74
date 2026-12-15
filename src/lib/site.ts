@@ -1,0 +1,53 @@
+// Single place for business data. Replace every value marked TODO before launch.
+export const site = {
+  name: "Rapido 74 Taller",
+  short: "Rapido 74",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rapido74.example", // TODO real domain
+  description:
+    "Taller mecánico de confianza: frenos, aceite, neumáticos, diagnosis, ITV y más. Pide cita online en 30 segundos y te decimos el precio antes de tocar el coche.",
+  phone: "+34 000 000 000", // TODO
+  phoneHref: "tel:+34000000000", // TODO
+  whatsapp: "https://wa.me/34000000000", // TODO
+  email: "info@rapido74.example", // TODO
+  address: "Calle Ejemplo 74, 08000 Ciudad", // TODO
+  hours: "Lunes a viernes 8:00–19:00 · Sábados 9:00–13:00", // TODO
+  // Google Calendar appointment scheduling page. Paste the real link here.
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://calendar.google.com/calendar/appointments/schedules/TODO",
+  owner: "Titular del negocio (TODO)", // legal pages
+  taxId: "NIF/CIF (TODO)",
+};
+
+export const services = [
+  { id: "frenos", title: "Frenos", text: "Pastillas, discos, líquido y revisión completa del circuito.", from: "desde 59 €" },
+  { id: "aceite", title: "Aceite y filtros", text: "Cambio de aceite, filtros y revisión de niveles en menos de una hora.", from: "desde 49 €" },
+  { id: "neumaticos", title: "Neumáticos", text: "Montaje, equilibrado, alineación y reparación de pinchazos.", from: "desde 15 €" },
+  { id: "diagnosis", title: "Diagnosis electrónica", text: "Leemos la centralita y te explicamos qué falla, sin rodeos.", from: "desde 35 €" },
+  { id: "motor", title: "Motor y distribución", text: "Correa, bomba de agua, juntas y reparaciones de motor.", from: "presupuesto" },
+  { id: "suspension", title: "Suspensión y dirección", text: "Amortiguadores, rótulas, silentblocks y geometría.", from: "desde 79 €" },
+  { id: "aire", title: "Aire acondicionado", text: "Carga, fugas y desinfección del circuito de climatización.", from: "desde 55 €" },
+  { id: "itv", title: "Pre-ITV", text: "Revisamos todo lo que mira la ITV para que pases a la primera.", from: "desde 25 €" },
+] as const;
+
+export const serviceOptions: readonly string[] = [...services.map((s) => s.title as string), "Otra cosa / no lo sé"];
+
+// ===== PLACEHOLDER CONTENT: replace with real data before launch. =====
+// Do not publish invented numbers or reviews: they must be true and attributable.
+export const stats = [
+  { value: 15, suffix: "+", label: "años abiertos" }, // TODO
+  { value: 12000, suffix: "", label: "coches reparados" }, // TODO
+  { value: 24, suffix: " h", label: "para darte presupuesto" }, // TODO
+  { value: 12, suffix: " meses", label: "de garantía en mano de obra" }, // TODO
+];
+
+export const team = [
+  { name: "Nombre 1 (TODO)", role: "Jefe de taller" },
+  { name: "Nombre 2 (TODO)", role: "Mecánico" },
+  { name: "Nombre 3 (TODO)", role: "Electrónica" },
+  { name: "Nombre 4 (TODO)", role: "Recepción" },
+];
+
+export const reviews = [
+  { name: "Cliente 1 (TODO)", car: "Coche", text: "Texto de una opinión real de Google. Sustituir antes de publicar." },
+  { name: "Cliente 2 (TODO)", car: "Coche", text: "Otra opinión real, con permiso del cliente. Sustituir antes de publicar." },
+  { name: "Cliente 3 (TODO)", car: "Coche", text: "Una tercera opinión real. Sustituir antes de publicar." },
+];
