@@ -36,7 +36,7 @@ const jsonLd = {
   url: site.url,
   telephone: site.phone,
   ...(site.email && { email: site.email }),
-  address: { "@type": "PostalAddress", streetAddress: site.address },
+  address: { "@type": "PostalAddress", streetAddress: "Calle Murcia, 87-89", postalCode: "08812", addressLocality: "Sant Pere de Ribes", addressRegion: "Barcelona", addressCountry: "ES" },
   openingHours: site.hoursSchema,
 };
 

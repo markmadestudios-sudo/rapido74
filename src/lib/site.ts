@@ -12,7 +12,7 @@ export const site = {
   phoneHref: "tel:+34692041938",
   whatsapp: "https://wa.me/34692041938",
   email: "", // TODO: while empty, the site shows no email at all
-  address: "Calle Murcia, 87-89", // TODO: add postcode and town
+  address: "Calle Murcia, 87-89, 08812 Sant Pere de Ribes (Barcelona)",
   hours: "Lunes a viernes, 9:00–13:00 y 15:00–18:00",
   hoursSchema: ["Mo-Fr 09:00-13:00", "Mo-Fr 15:00-18:00"], // same hours, in the format Google reads
   // Google Calendar appointment scheduling page. Paste the real link here.
