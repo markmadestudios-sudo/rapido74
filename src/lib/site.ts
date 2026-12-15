@@ -2,7 +2,10 @@
 export const site = {
   name: "Rapido 74 Taller",
   short: "Rapido 74",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rapido74.example", // TODO real domain
+  // Real domain: set NEXT_PUBLIC_SITE_URL. Otherwise use the Vercel production address, then a placeholder.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://rapido74.example"),
   description:
     "Taller mecánico de confianza: frenos, aceite, neumáticos, diagnosis, ITV y más. Pide cita online en 30 segundos y te decimos el precio antes de tocar el coche.",
   phone: "+34 000 000 000", // TODO
