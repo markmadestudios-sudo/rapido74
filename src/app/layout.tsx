@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Sora, Inter } from "next/font/google";
-import { site } from "@/lib/site";
+import { allowIndexing, site } from "@/lib/site";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/Header";
 import { Consent } from "@/components/Consent";
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description: site.description,
   },
   twitter: { card: "summary_large_image", title: site.name, description: site.description },
-  robots: { index: true, follow: true },
+  robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
 };
 
 export const viewport: Viewport = { themeColor: "#0b1230", width: "device-width", initialScale: 1 };

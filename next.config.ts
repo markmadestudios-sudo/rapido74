@@ -9,12 +9,14 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+const blockIndexing = process.env.ALLOW_INDEXING !== "true";
+
 const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [{ source: "/(.*)", headers: blockIndexing ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }] : securityHeaders }];
   },
   // Hosts behind a proxy that don't redirect http themselves (Vercel already does)
   async redirects() {

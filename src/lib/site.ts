@@ -20,6 +20,9 @@ export const site = {
   taxId: "NIF/CIF (TODO)",
 };
 
+// Search engines are blocked until you set ALLOW_INDEXING=true in Vercel (do this at launch, with real content).
+export const allowIndexing = process.env.ALLOW_INDEXING === "true";
+
 export const services = [
   { id: "frenos", title: "Frenos", text: "Pastillas, discos, líquido y revisión completa del circuito.", from: "desde 59 €" },
   { id: "aceite", title: "Aceite y filtros", text: "Cambio de aceite, filtros y revisión de niveles en menos de una hora.", from: "desde 49 €" },

@@ -17,7 +17,8 @@ npm run start
 5. Copy `.env.example` to `.env.local` (local) and add the same variables in Vercel → Settings → Environment Variables:
    - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`: so form requests reach your inbox (server only).
    - Optional Cloudflare Turnstile: `NEXT_PUBLIC_TURNSTILE_SITEKEY` + `TURNSTILE_SECRET_KEY`.
-6. Deploy to Vercel, connect the domain (https is forced), then submit `/sitemap.xml` in Google Search Console.
+6. **Launch switch:** the site is hidden from Google (noindex) until you add `ALLOW_INDEXING=true` in Vercel and redeploy. Do this only when the content is real.
+7. Deploy to Vercel, connect the domain (https is forced), then submit `/sitemap.xml` in Google Search Console.
 
 ## Where things are
 
