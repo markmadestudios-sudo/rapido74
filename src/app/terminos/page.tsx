@@ -16,7 +16,7 @@ export default function Terminos() {
       <p className="meta">Plantilla pendiente de revisión legal. Completa los datos marcados antes de publicar.</p>
 
       <h2>1. Titular</h2>
-      <p>Esta web pertenece a {site.owner}, {site.taxId}, con domicilio en {site.address}. Contacto: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p>Esta web pertenece a {site.owner}, {site.taxId}, con domicilio en {site.address}. {site.registry}. Contacto: <a href={site.phoneHref}>{site.phone}</a>{site.email && <> · <a href={`mailto:${site.email}`}>{site.email}</a></>}.</p>
 
       <h2>2. Uso de la web</h2>
       <p>La web es informativa. Los precios «desde» son orientativos y no incluyen piezas ni casos especiales; el precio final se te comunica y aceptas antes de empezar la reparación.</p>

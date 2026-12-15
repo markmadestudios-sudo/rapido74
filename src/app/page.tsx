@@ -49,7 +49,7 @@ export default function Home() {
       </section>
 
       <footer className="foot">
-        <p>© {new Date().getFullYear()} {site.name}</p>
+        <p>© {new Date().getFullYear()} {site.name} · {site.registry}</p>
         <nav aria-label="Legal">
           <Link href="/privacidad">Privacidad y cookies</Link>
           <Link href="/terminos">Términos y condiciones</Link>

@@ -35,9 +35,9 @@ const jsonLd = {
   name: site.name,
   url: site.url,
   telephone: site.phone,
-  email: site.email,
+  ...(site.email && { email: site.email }),
   address: { "@type": "PostalAddress", streetAddress: site.address },
-  openingHours: site.hours,
+  openingHours: site.hoursSchema,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

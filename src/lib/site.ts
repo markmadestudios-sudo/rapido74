@@ -8,16 +8,18 @@ export const site = {
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://rapido74.example"),
   description:
     "Taller mecánico de confianza: frenos, aceite, neumáticos, diagnosis, ITV y más. Pide cita online en 30 segundos y te decimos el precio antes de tocar el coche.",
-  phone: "+34 000 000 000", // TODO
-  phoneHref: "tel:+34000000000", // TODO
-  whatsapp: "https://wa.me/34000000000", // TODO
-  email: "info@rapido74.example", // TODO
-  address: "Calle Ejemplo 74, 08000 Ciudad", // TODO
-  hours: "Lunes a viernes 8:00–19:00 · Sábados 9:00–13:00", // TODO
+  phone: "+34 692 041 938",
+  phoneHref: "tel:+34692041938",
+  whatsapp: "https://wa.me/34692041938",
+  email: "", // TODO: while empty, the site shows no email at all
+  address: "Calle Murcia, 87-89", // TODO: add postcode and town
+  hours: "Lunes a viernes, 9:00–13:00 y 15:00–18:00",
+  hoursSchema: ["Mo-Fr 09:00-13:00", "Mo-Fr 15:00-18:00"], // same hours, in the format Google reads
   // Google Calendar appointment scheduling page. Paste the real link here.
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://calendar.google.com/calendar/appointments/schedules/TODO",
-  owner: "Titular del negocio (TODO)", // legal pages
-  taxId: "NIF/CIF (TODO)",
+  owner: "Kilian Shiva Casado Sharma", // legal pages
+  taxId: "NIF 48185521S",
+  registry: "N.º de inscripción de industria 19572",
 };
 
 // Search engines are blocked until you set ALLOW_INDEXING=true in Vercel (do this at launch, with real content).

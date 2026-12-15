@@ -16,7 +16,7 @@ export default function Privacidad() {
       <p className="meta">Plantilla pendiente de revisión legal. Completa los datos marcados antes de publicar.</p>
 
       <h2>1. Responsable</h2>
-      <p>{site.owner} · {site.taxId} · {site.address} · <a href={`mailto:${site.email}`}>{site.email}</a> · {site.phone}.</p>
+      <p>{site.owner} · {site.taxId} · {site.address}{site.email && <> · <a href={`mailto:${site.email}`}>{site.email}</a></>} · <a href={site.phoneHref}>{site.phone}</a>.</p>
 
       <h2>2. Qué datos recogemos y para qué</h2>
       <p>Si rellenas el formulario de contacto tratamos tu nombre, teléfono, vehículo y el mensaje que escribas, únicamente para llamarte y gestionar tu solicitud o presupuesto. La base jurídica es tu consentimiento (art. 6.1.a RGPD) y, si contratas, la ejecución del servicio (art. 6.1.b).</p>
@@ -29,7 +29,7 @@ export default function Privacidad() {
       <p>No los vendemos. Usamos proveedores que los tratan en nuestro nombre (alojamiento web y envío de correo). No hay cesiones a terceros salvo obligación legal.</p>
 
       <h2>5. Tus derechos</h2>
-      <p>Puedes acceder, rectificar, suprimir, oponerte, limitar el tratamiento y pedir la portabilidad escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a>. Si crees que no hemos atendido bien tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+      <p>Puedes acceder, rectificar, suprimir, oponerte, limitar el tratamiento y pedir la portabilidad {site.email ? <>escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a></> : <>por escrito en {site.address}, o en el <a href={site.phoneHref}>{site.phone}</a></>}. Si crees que no hemos atendido bien tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 
       <h2 id="cookies">6. Cookies</h2>
       <p><b>Técnicas:</b> guardamos en tu navegador (almacenamiento local) solo tu elección sobre cookies. No requiere consentimiento.</p>
