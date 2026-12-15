@@ -46,7 +46,7 @@ export function LikeButton({ label, initial = 0 }: { label: string; initial?: nu
         <path d="M12 21s-7.5-4.6-9.4-9.2C1.3 8.5 3.2 5 6.6 5c2 0 3.5 1.1 5.4 3.2C13.9 6.1 15.4 5 17.4 5c3.4 0 5.3 3.5 4 6.8C19.5 16.4 12 21 12 21z" />
       </svg>
       <span key={pulse} className="like-ring" aria-hidden data-go={pulse > 0 && on ? "" : undefined} />
-      <span className="num">{initial + (on ? 1 : 0)}</span>
+      {initial + (on ? 1 : 0) > 0 && <span className="num">{initial + (on ? 1 : 0)}</span>}
     </button>
   );
 }
@@ -135,12 +135,12 @@ export function CookieBanner({ consent, setConsent }: { consent: ReturnType<type
   return (
     <div className="cookies" role="dialog" aria-label="Cookies" ref={ref}>
       <p>
-        Usamos una analítica anónima para saber qué páginas funcionan. Solo se activa si aceptas.{" "}
+        Analítica anónima, solo si aceptas.{" "}
         <Link href="/privacidad#cookies">Más información</Link>
       </p>
       <div className="cookies-actions">
         <button type="button" className="btn btn-ghost" onClick={() => { setConsent("no"); toast("Sin analítica. Gracias.", "info"); }}><span>Rechazar</span></button>
-        <button type="button" className="btn" onClick={() => { setConsent("yes"); toast("Preferencia guardada", "ok"); }}><span>Aceptar</span></button>
+        <button type="button" className="btn btn-ghost" onClick={() => { setConsent("yes"); toast("Preferencia guardada", "ok"); }}><span>Aceptar</span></button>
       </div>
     </div>
   );

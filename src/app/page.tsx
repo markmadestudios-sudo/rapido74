@@ -1,52 +1,32 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { CarExplorer } from "@/components/CarExplorer";
+import { CarStory } from "@/components/CarStory";
 import { BookingForm } from "@/components/BookingForm";
-import { HeroWords, ReviewStack, Services, Stats, Team } from "@/components/Sections";
-import { Reveal, TextReveal } from "@/components/fx";
-import { BookButton } from "@/components/widgets";
+import { ReviewStack, Services, Stats, Team } from "@/components/Sections";
+import { Reveal, ScrubText, TextReveal } from "@/components/fx";
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <p className="eyebrow">Taller mecánico · {site.short}</p>
-        <h1>
-          Tu coche
-          <HeroWords />
-          <span className="shimmer-text">hoy mismo.</span>
-        </h1>
-        <p className="lead">Si frena mal, hace ruido o no arranca, no lo dejes para luego. Pide cita en 30 segundos y te damos el precio antes de tocar nada.</p>
-        <div className="hero-cta">
-          <BookButton size="lg" />
-        </div>
-        <p className="hero-note">Hay huecos esta semana. Cuanto antes entres, antes sales.</p>
+      <CarStory />
+
+      <section className="sec sec-say">
+        <ScrubText text="Te enseñamos la pieza. Te damos el precio. Y entonces decides tú." />
       </section>
 
-      <section id="coche" className="sec">
-        <Reveal>
-          <p className="eyebrow">Mira dentro</p>
-          <TextReveal text="Toca una pieza y mira cómo la arreglamos" />
-          <p className="sec-lead">Gira el coche con el dedo. Toca el motor, los frenos o la batería y desmontamos la pieza ante tus ojos, paso a paso.</p>
-        </Reveal>
-        <CarExplorer />
-      </section>
-
-      <section className="sec band">
+      <section className="sec sec-stats">
         <Reveal><Stats /></Reveal>
       </section>
 
       <section id="servicios" className="sec">
         <Reveal>
-          <p className="eyebrow">Servicios</p>
-          <TextReveal text="Todo lo que necesita tu coche, en un solo taller" />
+          <TextReveal text="Todo lo que pide tu coche" />
         </Reveal>
         <Services />
       </section>
 
       <section id="opiniones" className="sec band">
         <Reveal>
-          <p className="eyebrow">Opiniones</p>
           <TextReveal text="Lo que dicen quienes ya han venido" />
         </Reveal>
         <ReviewStack />
@@ -56,7 +36,6 @@ export default function Home() {
       <section id="contacto" className="sec">
         <div className="contact">
           <Reveal>
-            <p className="eyebrow">Contacto</p>
             <TextReveal text="¿Prefieres que te llamemos?" />
             <p className="sec-lead">Déjanos tus datos y te llamamos hoy, en horario de taller.</p>
             <address className="addr">

@@ -13,14 +13,13 @@ export function Services() {
   return (
     <div className="grid-s">
       {services.map((s, i) => (
-        <Reveal key={s.id} delay={(i % 2) * 0.08}>
+        <div key={s.id} className="slot" style={{ "--i": i } as React.CSSProperties}>
           <Tilt>
             <article className="card">
               <div className="card-top">
-                <span className="card-n num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                <h3>{s.title}</h3>
                 <LikeButton label={s.title} />
               </div>
-              <h3>{s.title}</h3>
               <p>{s.text}</p>
               <div className="card-foot">
                 <span className="price">{s.from}</span>
@@ -28,7 +27,7 @@ export function Services() {
               </div>
             </article>
           </Tilt>
-        </Reveal>
+        </div>
       ))}
     </div>
   );

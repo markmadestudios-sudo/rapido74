@@ -25,3 +25,13 @@ npm run start
 - 3D car and its parts: `src/components/Car3D.tsx` (systems, pieces, shell) and `src/lib/parts.ts` (texts, repair steps).
 - Design tokens (one hue, `--h: 255`): top of `src/app/globals.css`. Change `--h` to recolour the whole site.
 - Form validation shared by browser and server: `src/lib/schema.ts`; API: `src/app/api/cita/route.ts`.
+
+## The 3D car
+
+`public/car.glb` is built by the scripts in `blender/`, not drawn by hand.
+
+1. Change `blender/body.py` (bodywork) or `blender/mechanics.py` (engine, brakes, seats...).
+2. In Blender, open `blender/build.py` in the Scripting tab and press Run. It only touches the scene called "Rapido74".
+3. Run `npm run car` to compress it for the web.
+
+Objects are named `system__position__piece`. How each piece flies out, the camera angles and the scroll chapters are in `src/lib/story.ts`.

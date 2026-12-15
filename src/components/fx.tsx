@@ -40,6 +40,21 @@ export function TextReveal({ text, className = "", as: Tag = "h2" }: { text: str
   );
 }
 
+/** A sentence that lights up word by word as you scroll through it. */
+export function ScrubText({ text }: { text: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useGSAP(() => {
+    if (reduced()) return;
+    gsap.fromTo(".sw", { opacity: 0.22 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ref.current, start: "top 78%", end: "bottom 45%", scrub: 0.4 } });
+  }, { scope: ref });
+  return (
+    <p ref={ref} className="say">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>{text.split(" ").map((w, i) => <span key={i} className="sw">{w} </span>)}</span>
+    </p>
+  );
+}
+
 /** Number that pops in: counts up and overshoots once when it scrolls into view. */
 export function PopNumber({ value, suffix = "", label }: { value: number; suffix?: string; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
