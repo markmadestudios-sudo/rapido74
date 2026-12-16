@@ -142,7 +142,7 @@ export function BookingForm() {
     setState("sending");
     try {
       const fd = new FormData(e.currentTarget);
-      const res = await fetch("/api/cita", {
+      const res = await fetch("/api/cita.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...parsed.data, web: trap, t: startedAt.current, "cf-turnstile-response": fd.get("cf-turnstile-response") ?? undefined }),
@@ -188,7 +188,7 @@ export function BookingForm() {
       </div>
       {sitekey && <div className="cf-turnstile" data-sitekey={sitekey} />}
       <Check checked={v.consentimiento} onChange={set("consentimiento")} error={errors.consentimiento}>
-        Acepto que {site.short} me llame para gestionar mi solicitud. Más información en la <a href="/privacidad">política de privacidad</a>.
+        Acepto que {site.short} me llame para gestionar mi solicitud. Más información en la <a href="/privacidad/">política de privacidad</a>.
       </Check>
       <button ref={btn} type="submit" className="btn btn-lg btn-block" disabled={state === "sending"}>
         <span>{state === "sending" ? "Enviando…" : "Que me llamen hoy"}</span>

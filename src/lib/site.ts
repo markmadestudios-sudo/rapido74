@@ -2,7 +2,7 @@
 export const site = {
   name: "Rapido 74 Taller",
   short: "Rapido 74",
-  // Real domain: set NEXT_PUBLIC_SITE_URL. Otherwise use the Vercel production address, then a placeholder.
+  // Real domain: set NEXT_PUBLIC_SITE_URL. Otherwise the current demo address (Vercel), then a placeholder.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://rapido74.example"),
@@ -22,8 +22,11 @@ export const site = {
   registry: "N.º de inscripción de industria 19572",
 };
 
-// Search engines are blocked until you set ALLOW_INDEXING=true in Vercel (do this at launch, with real content).
+// Search engines are blocked until you set ALLOW_INDEXING=true (do this at launch, with real content).
 export const allowIndexing = process.env.ALLOW_INDEXING === "true";
+
+// Optional Google Analytics. Without it there is no tracking and no cookie banner.
+export const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export const services = [
   { id: "frenos", title: "Frenos", text: "Pastillas, discos, líquido y revisión completa del circuito.", from: "desde 59 €" },

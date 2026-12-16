@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { serviceOptions } from "./site";
 
-// Shared by the browser (instant feedback) and the API route (the real check).
+// Instant feedback in the browser. The real check is public/api/cita.php: change both together.
 export const citaSchema = z.object({
   nombre: z.string().trim().min(2, "Escribe tu nombre").max(80, "Demasiado largo"),
   telefono: z

@@ -135,7 +135,7 @@ export function CookieBanner({ consent, setConsent }: { consent: ReturnType<type
   return (
     <div className="cookies" role="dialog" aria-label="Cookies" ref={ref}>
       <p>
-        Analítica anónima, solo si aceptas.{" "}
+        Estadísticas de visitas, solo si aceptas.{" "}
         <Link href="/privacidad#cookies">Más información</Link>
       </p>
       <div className="cookies-actions">

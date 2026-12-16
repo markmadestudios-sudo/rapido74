@@ -3,28 +3,33 @@
 Next.js 16 + React 19 + React Three Fiber + GSAP + Lenis. Mobile first.
 
 ```powershell
-npm run dev      # http://localhost:3000
-npm run build
-npm run start
+npm run dev      # http://localhost:3000 (the contact form only works on IONOS, it needs PHP)
+npm run ionos    # builds the folders to upload
 ```
+
+## Put it online (IONOS Web Hosting)
+
+1. Copy `.env.example` to `.env.local` and fill in your domain and the Google Calendar link.
+2. Run `npm run ionos`. It creates `ionos/rapido74` (the site) and `ionos/rapido74-privado` (keys).
+3. Put the Resend key and the inbox address in `ionos/rapido74-privado/config.php`.
+4. In IONOS: switch on the SSL certificate, choose PHP 8, and point the domain at the folder `/rapido74`.
+5. Upload both folders, side by side, to the top of the webspace (SFTP). Include the hidden file `.htaccess`.
+6. Open the domain, send a test form, and check that `https://your-domain/rapido74-privado/config.php` gives a 404.
+
+Site changes: run `npm run ionos` again and upload `ionos/rapido74`.
 
 ## Before launch (search the code for `TODO`)
 
-1. `src/lib/site.ts`: phone, WhatsApp, email, address, hours, owner name and tax ID, real domain.
-2. **Reserva cita**: paste your Google Calendar appointment-schedule link into `NEXT_PUBLIC_BOOKING_URL` (or `bookingUrl` in `site.ts`).
-3. `src/lib/site.ts`: replace the placeholder **stats, team and reviews** with real, true data. Do not publish invented numbers or reviews.
-4. Legal pages (`/privacidad`, `/terminos`) are templates. Have them reviewed and fill in the owner data.
-5. Copy `.env.example` to `.env.local` (local) and add the same variables in Vercel → Settings → Environment Variables:
-   - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`: so form requests reach your inbox (server only).
-   - Optional Cloudflare Turnstile: `NEXT_PUBLIC_TURNSTILE_SITEKEY` + `TURNSTILE_SECRET_KEY`.
-6. **Launch switch:** the site is hidden from Google (noindex) until you add `ALLOW_INDEXING=true` in Vercel and redeploy. Do this only when the content is real.
-7. Deploy to Vercel, connect the domain (https is forced), then submit `/sitemap.xml` in Google Search Console.
+1. `src/lib/site.ts`: email, and real, true **stats, team, reviews and prices**.
+2. Legal pages are templates. Have them reviewed.
+3. **Launch switch:** hidden from Google until `ALLOW_INDEXING=true` in `.env.local`. Then rebuild, upload, and submit `/sitemap.xml` in Google Search Console.
 
 ## Where things are
 
 - 3D car and its parts: `src/components/Car3D.tsx` (systems, pieces, shell) and `src/lib/parts.ts` (texts, repair steps).
 - Design tokens (one hue, `--h: 255`): top of `src/app/globals.css`. Change `--h` to recolour the whole site.
-- Form validation shared by browser and server: `src/lib/schema.ts`; API: `src/app/api/cita/route.ts`.
+- Contact form: `public/api/cita.php`. Its checks repeat `src/lib/schema.ts`; change both together.
+- Https, security headers and caching: `public/.htaccess`.
 
 ## The 3D car
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { gaId, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidad y cookies",
@@ -32,8 +32,8 @@ export default function Privacidad() {
       <p>Puedes acceder, rectificar, suprimir, oponerte, limitar el tratamiento y pedir la portabilidad {site.email ? <>escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a></> : <>por escrito en {site.address}, o en el <a href={site.phoneHref}>{site.phone}</a></>}. Si crees que no hemos atendido bien tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 
       <h2 id="cookies">6. Cookies</h2>
-      <p><b>Técnicas:</b> guardamos en tu navegador (almacenamiento local) solo tu elección sobre cookies. No requiere consentimiento.</p>
-      <p><b>Analítica:</b> solo si pulsas «Aceptar», cargamos Vercel Web Analytics para medir visitas de forma agregada. Si pulsas «Rechazar», no se carga. Puedes borrar tu elección limpiando los datos del sitio en tu navegador.</p>
+      {gaId ? <><p><b>Técnicas:</b> guardamos en tu navegador (almacenamiento local) solo tu elección sobre cookies. No requiere consentimiento.</p>
+      <p><b>Analítica:</b> solo si pulsas «Aceptar», cargamos Google Analytics, un servicio de Google que usa cookies (_ga) para medir las visitas. Si pulsas «Rechazar», no se carga. Puedes borrar tu elección limpiando los datos del sitio en tu navegador.</p></> : <p>Esta web no usa cookies de analítica ni de publicidad. Si reservas cita, pasas al calendario de Google, que usa sus propias cookies.</p>}
     </article>
   );
 }
