@@ -42,6 +42,7 @@ const jsonLd = {
   address: { "@type": "PostalAddress", streetAddress: "Calle Murcia, 87-89", postalCode: "08812", addressLocality: "Sant Pere de Ribes", addressRegion: "Barcelona", addressCountry: "ES" },
   openingHours: site.hoursSchema,
   image: `${site.url}/share.png`,
+  logo: `${site.url}/logo.png`,
   areaServed: ["Sant Pere de Ribes", "Garraf"],
 };
 

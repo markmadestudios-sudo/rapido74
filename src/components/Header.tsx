@@ -23,7 +23,7 @@ export function Header() {
   return (
     <header className="hdr">
       <Link href="/" className="logo" aria-label="Rapido 74 Taller, inicio" onClick={() => setOpen(false)}>
-        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden><rect width="32" height="32" rx="9" className="logo-bg" /><path d="M9 21l5-10h4l-3 6h6l-7 8 1.5-4z" fill="currentColor" /></svg>
+        <img src="/logo-header.webp" width={48} height={48} alt="" />
         <span>Rapido <b>74</b></span>
       </Link>
       <nav className="nav-d" aria-label="Principal">

@@ -91,7 +91,7 @@ b { font-weight: 700; color: var(--text); }
 }
 .btn:hover { background: var(--accent); box-shadow: var(--glow); }
 .btn:active { transform: scale(0.97); }
-.btn-ic, .logo svg, .like svg, .learn-a, .dd-ch { flex: none; }
+.btn-ic, .logo img, .like svg, .learn-a, .dd-ch { flex: none; }
 .btn-ic { transition: transform 0.25s var(--ease); }
 .btn:hover .btn-ic { transform: translateX(4px); }
 .btn-lg { min-height: 58px; padding: 0 30px; font-size: 1.125rem; }
@@ -111,22 +111,21 @@ b { font-weight: 700; color: var(--text); }
 .hdr:has(.menu[data-open]) { background: var(--bg); }
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 600 1.2rem/1 var(--font-d); white-space: nowrap; margin-right: auto; }
 .logo b { color: var(--accent); }
-.logo-bg { fill: var(--accent-2); }
-.logo svg { color: var(--on-accent); }
 @media (max-width: 420px) {
   .hdr { gap: 8px; padding-inline: 14px; }
   .logo { font-size: 1.1rem; gap: 8px; }
-  .logo svg { width: 26px; height: 26px; }
+  .logo img { width: 44px; height: 44px; }
   .hdr .btn-sm { padding: 0 14px; }
   .hdr .btn-ic { display: none; }
   .menu-btn { width: 44px; height: 44px; }
 }
 @media (max-width: 345px) {
+  .logo img { width: 38px; height: 38px; }
   .hdr { gap: 4px; padding-inline: 10px; }
   .logo { font-size: 1rem; gap: 6px; }
   .hdr .btn-sm { padding: 0 12px; }
 }
-.nav-d { display: none; gap: 26px; }
+.nav-d { display: none; gap: clamp(16px, 2.4vw, 26px); }
 .nav-d a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 8px 2px; }
 .nav-d a:hover { color: var(--text); }
 .hdr-r { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
@@ -363,7 +362,7 @@ body:has(.sheet) .fab, body:has(.cookies) .fab { opacity: 0; visibility: hidden;
   .logo { margin-right: 0; }
   .menu-btn { display: none; }
   .grid-s { grid-template-columns: 1fr 1fr; }
-  .stats { grid-template-columns: repeat(4, 1fr); }
+  .stats { grid-template-columns: repeat(3, 1fr); }
   .contact { grid-template-columns: 1fr 1fr; align-items: start; gap: 64px; }
   .toasts { left: auto; right: 24px; justify-items: end; }
   .cookies { left: 24px; right: auto; }

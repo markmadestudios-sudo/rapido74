@@ -48,7 +48,6 @@ export const stats = [
   { value: 2, suffix: "+", label: "años de trabajo" },
   { value: 1000, suffix: "+", label: "vehículos reparados" },
   { value: 24, suffix: " h", label: "para darte presupuesto" }, // TODO
-  { value: 12, suffix: " meses", label: "de garantía en mano de obra" }, // TODO
 ];
 
 export const team = [
