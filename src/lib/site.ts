@@ -44,8 +44,8 @@ export const serviceOptions: readonly string[] = [...services.map((s) => s.title
 // ===== PLACEHOLDER CONTENT: replace with real data before launch. =====
 // Do not publish invented numbers or reviews: they must be true and attributable.
 export const stats = [
-  { value: 15, suffix: "+", label: "años abiertos" }, // TODO
-  { value: 12000, suffix: "", label: "coches reparados" }, // TODO
+  { value: 2, suffix: "+", label: "años de trabajo" },
+  { value: 1000, suffix: "+", label: "vehículos reparados" },
   { value: 24, suffix: " h", label: "para darte presupuesto" }, // TODO
   { value: 12, suffix: " meses", label: "de garantía en mano de obra" }, // TODO
 ];
@@ -57,8 +57,9 @@ export const team = [
   { name: "Nombre 4 (TODO)", role: "Recepción" },
 ];
 
+// Real Google reviews, word for word. Longest first: in the closed stack it covers the others.
 export const reviews = [
-  { name: "Cliente 1 (TODO)", car: "Coche", text: "Texto de una opinión real de Google. Sustituir antes de publicar." },
-  { name: "Cliente 2 (TODO)", car: "Coche", text: "Otra opinión real, con permiso del cliente. Sustituir antes de publicar." },
-  { name: "Cliente 3 (TODO)", car: "Coche", text: "Una tercera opinión real. Sustituir antes de publicar." },
+  { name: "Sílvia", source: "Reseña de Google", text: "Muy contenta con el servicio de Rapido74, desde que llego al barrio, Killian es mi mecánico de confianza y a pesar de que tenga mucho trabajo, siempre encuentra un hueco para solucionarme las urgencias, está al caso del mantenimiento del coche, me facilita mucho cualquier gestión y siempre tiene buen trato con el cliente siendo profesional y nada excesivo en costes recomendandome lo mejor en cada momento. 5 estrellas le doy." },
+  { name: "Ivan G.", source: "Reseña de Google", text: "Muy buen trato con el cliente, siempre honesto, te va diciendo todo lo que tiene el coche, lo que le ha hecho, buenos precios y rapidez, te hace siempre un hueco si es algo urgente, 100x100 recomendado!" },
+  { name: "Aurora D.", source: "Reseña de Google", text: "Se me rompió el cable del embrague y Neumáticos Roda me recomendó este taller. La grúa les llevó la furgoneta y el Sr. Kylian me arregló la avería super rápido, muy profesionales." },
 ];

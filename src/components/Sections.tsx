@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { reviews, services, stats, team } from "@/lib/site";
 import { LearnMore, LikeButton } from "./widgets";
 import { PopNumber, Reveal, Tilt, WordSwap } from "./fx";
@@ -80,17 +80,37 @@ export function ReviewStack() {
     const t = setTimeout(() => setReady(true), 500);
     return () => clearTimeout(t);
   }, []);
+  // Reviews differ in length, so each card's place comes from its real height
+  const cards = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = cards.current;
+    if (!box) return;
+    const all = [...box.children] as HTMLElement[];
+    const ro = new ResizeObserver(() => {
+      const first = all[0].offsetHeight;
+      let y = 0;
+      all.forEach((el, i) => {
+        el.style.setProperty("--closed", `${first - el.offsetHeight + i * 14}px`); // bottoms peek out
+        el.style.setProperty("--open", `${y}px`);
+        y += el.offsetHeight + 14;
+      });
+      box.style.setProperty("--closed", `${first + (all.length - 1) * 14}px`);
+      box.style.setProperty("--open", `${y - 14}px`);
+    });
+    all.forEach((el) => ro.observe(el));
+    return () => ro.disconnect();
+  }, [ready]);
   return (
     <div className="stack" data-fan={fan || undefined} onPointerEnter={(e) => e.pointerType === "mouse" && setFan(true)} onPointerLeave={(e) => e.pointerType === "mouse" && setFan(false)}>
       {!ready && <div className="sk stack-sk" aria-hidden />}
       {ready && (
-        <div className="stack-cards">
+        <div className="stack-cards" ref={cards}>
           {reviews.map((r, i) => (
             <figure key={r.name} className="rev" style={{ "--i": i } as React.CSSProperties}>
               <blockquote>
                 <p>“{r.text}”</p>
               </blockquote>
-              <figcaption><b>{r.name}</b> · {r.car}</figcaption>
+              <figcaption><b>{r.name}</b> · {r.source}</figcaption>
             </figure>
           ))}
         </div>

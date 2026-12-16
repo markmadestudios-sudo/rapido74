@@ -121,6 +121,11 @@ b { font-weight: 700; color: var(--text); }
   .hdr .btn-ic { display: none; }
   .menu-btn { width: 44px; height: 44px; }
 }
+@media (max-width: 345px) {
+  .hdr { gap: 4px; padding-inline: 10px; }
+  .logo { font-size: 1rem; gap: 6px; }
+  .hdr .btn-sm { padding: 0 12px; }
+}
 .nav-d { display: none; gap: 26px; }
 .nav-d a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 8px 2px; }
 .nav-d a:hover { color: var(--text); }
@@ -235,15 +240,15 @@ body:has(.sheet) .fab, body:has(.cookies) .fab { opacity: 0; visibility: hidden;
 
 /* ---------- Review stack: hanging quote marks, fan on hover ---------- */
 .stack { position: relative; margin-top: 34px; }
-.stack-cards { position: relative; height: 13rem; transition: height 0.55s var(--ease); animation: fadein 0.6s both; }
-.stack[data-fan] .stack-cards { height: calc(3 * 11.2rem); }
-.rev { position: absolute; left: 0; right: 0; top: calc(var(--i) * 14px); margin: 0; height: 10.4rem; padding: 20px 22px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-2); transform: scale(calc(1 - var(--i) * 0.04)); transform-origin: top center; z-index: calc(10 - var(--i)); transition: top 0.55s var(--ease), transform 0.55s var(--ease); }
-.stack[data-fan] .rev { top: calc(var(--i) * 11.2rem); transform: none; }
+.stack-cards { position: relative; height: var(--closed, 24rem); transition: height 0.55s var(--ease); animation: fadein 0.6s both; }
+.stack[data-fan] .stack-cards { height: var(--open); }
+.rev { position: absolute; left: 0; right: 0; top: var(--closed, 0); margin: 0; padding: 20px 22px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-2); transform: scale(calc(1 - var(--i) * 0.04)); transform-origin: bottom center; z-index: calc(10 - var(--i)); transition: top 0.55s var(--ease), transform 0.55s var(--ease); }
+.stack[data-fan] .rev { top: var(--open); transform: none; }
 /* the opening quote mark hangs in the margin so the text edge lines up with the name below */
-.rev blockquote { margin: 0 0 0 -0.6em; padding-left: 0.6em; max-height: 6.2em; overflow: hidden; }
+.rev blockquote { margin: 0 0 0 -0.6em; padding-left: 0.6em; }
 .rev p { font: 600 1.0625rem/1.5 var(--font-b); text-indent: -0.45em; }
 .rev figcaption { margin-top: 12px; color: var(--muted); }
-.stack-sk { height: 13rem; border-radius: var(--r); }
+.stack-sk { height: 24rem; border-radius: var(--r); }
 .stack-btn { margin-top: 18px; }
 
 /* ---------- Contact + form ---------- */
