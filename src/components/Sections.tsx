@@ -57,7 +57,7 @@ export function Team() {
               onPointerEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onBlur={() => setActive(null)}
-              onClick={() => setActive(active === i ? null : i)}
+              onClick={() => setActive(i)}
               aria-label={`${m.name}, ${m.role}`}
             >
               {initials(m.name)}

@@ -52,10 +52,9 @@ export const stats = [
 ];
 
 export const team = [
-  { name: "Nombre 1 (TODO)", role: "Jefe de taller" },
-  { name: "Nombre 2 (TODO)", role: "Mecánico" },
-  { name: "Nombre 3 (TODO)", role: "Electrónica" },
-  { name: "Nombre 4 (TODO)", role: "Recepción" },
+  { name: "Kilian Casado", role: "Jefe de taller" },
+  { name: "Isidri", role: "Mecánico" },
+  { name: "Miguel", role: "Electrónica" },
 ];
 
 // Real Google reviews, word for word. Longest first: in the closed stack it covers the others.
