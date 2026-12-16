@@ -2,12 +2,13 @@
 export const site = {
   name: "Rapido 74 Taller",
   short: "Rapido 74",
+  title: "Taller mecánico en Sant Pere de Ribes · Rapido 74",
   // Real domain: set NEXT_PUBLIC_SITE_URL. Otherwise the current demo address (Vercel), then a placeholder.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://rapido74.example"),
   description:
-    "Taller mecánico de confianza: frenos, aceite, neumáticos, diagnosis, ITV y más. Pide cita online en 30 segundos y te decimos el precio antes de tocar el coche.",
+    "Taller mecánico en Sant Pere de Ribes, en el Garraf: frenos, aceite, neumáticos, diagnosis y pre-ITV. Pide cita online. Precio antes de tocar el coche.",
   phone: "+34 692 041 938",
   phoneHref: "tel:+34692041938",
   whatsapp: "https://wa.me/34692041938",

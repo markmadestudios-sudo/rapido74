@@ -90,8 +90,8 @@ export function CarHero() {
       {!ready && <div className="sk stage-sk" aria-hidden />}
 
       <div className="cap cap-hero" data-on={intro || undefined} inert={!intro}>
-        <h1>Tu coche <HeroWords /> <span className="shimmer-text">hoy mismo.</span></h1>
-        <p className="lead">Pide cita en 30 segundos. Te damos el precio antes de tocar nada.</p>
+        <h1>Tu taller <HeroWords /> <span className="shimmer-text">en el Garraf.</span></h1>
+        <p className="lead">Taller mecánico en Sant Pere de Ribes. Te damos el precio antes de tocar nada.</p>
         <div className="hero-cta"><BookButton size="lg" /></div>
       </div>
 

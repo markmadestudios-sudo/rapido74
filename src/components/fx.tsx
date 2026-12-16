@@ -117,7 +117,8 @@ export function WordSwap({ words, className = "" }: { words: string[]; className
   return (
     <span className={`swap ${className}`} style={{ "--n": words.length } as CSSProperties}>
       <span className="sr-only">{words[0]}</span>
-      <span className="swap-word" key={i} aria-hidden>{words[i]}</span>
+      {/* drawn by CSS, so search engines read the word once */}
+      <span className="swap-word" key={i} data-word={words[i]} aria-hidden />
     </span>
   );
 }

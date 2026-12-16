@@ -158,6 +158,7 @@ b { font-weight: 700; color: var(--text); }
 .cap-hero h1 { max-width: 8.6em; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .swap { display: block; height: 1.14em; overflow: hidden; color: var(--accent); }
+.swap-word::before { content: attr(data-word); }
 .swap-word { display: block; animation: roll 0.7s var(--ease) both; }
 .shimmer-text { background: linear-gradient(100deg, var(--text) 38%, var(--accent) 50%, var(--text) 62%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; }
 .hero-cta { display: flex; gap: 10px; margin-top: 6px; }
@@ -240,7 +241,7 @@ body:has(.sheet) .fab, body:has(.cookies) .fab { opacity: 0; visibility: hidden;
 
 /* ---------- Review stack: hanging quote marks, fan on hover ---------- */
 .stack { position: relative; margin-top: 34px; }
-.stack-cards { position: relative; height: var(--closed, 24rem); transition: height 0.55s var(--ease); animation: fadein 0.6s both; }
+.stack-cards { position: relative; height: var(--closed, 24rem); transition: height 0.55s var(--ease); animation: fadein 0.6s 0.5s both; }
 .stack[data-fan] .stack-cards { height: var(--open); }
 .rev { position: absolute; left: 0; right: 0; top: var(--closed, 0); margin: 0; padding: 20px 22px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-2); transform: scale(calc(1 - var(--i) * 0.04)); transform-origin: bottom center; z-index: calc(10 - var(--i)); transition: top 0.55s var(--ease), transform 0.55s var(--ease); }
 .stack[data-fan] .rev { top: var(--open); transform: none; }
@@ -248,7 +249,7 @@ body:has(.sheet) .fab, body:has(.cookies) .fab { opacity: 0; visibility: hidden;
 .rev blockquote { margin: 0 0 0 -0.6em; padding-left: 0.6em; }
 .rev p { font: 600 1.0625rem/1.5 var(--font-b); text-indent: -0.45em; }
 .rev figcaption { margin-top: 12px; color: var(--muted); }
-.stack-sk { height: 24rem; border-radius: var(--r); }
+.stack-sk { position: absolute !important; inset: 0 0 auto; height: 20rem; border-radius: var(--r); animation: fadeout 0.3s 0.5s forwards; pointer-events: none; }
 .stack-btn { margin-top: 18px; }
 
 /* ---------- Contact + form ---------- */
@@ -344,6 +345,7 @@ body:has(.sheet) .fab, body:has(.cookies) .fab { opacity: 0; visibility: hidden;
 @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes sheet { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeout { to { opacity: 0; visibility: hidden; } }
 @keyframes roll { from { opacity: 0; transform: translateY(70%) rotateX(-50deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 @keyframes blob { from { transform: translate(-18%, -8%) scale(1); } to { transform: translate(22%, 14%) scale(1.25); } }

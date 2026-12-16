@@ -6,7 +6,7 @@ import { LearnMore, LikeButton } from "./widgets";
 import { PopNumber, Reveal, Tilt, WordSwap } from "./fx";
 
 export function HeroWords() {
-  return <WordSwap words={["arreglado", "revisado", "seguro", "listo"]} />;
+  return <WordSwap words={["de confianza", "honesto", "rápido"]} />;
 }
 
 export function Services() {
@@ -72,19 +72,13 @@ export function Team() {
   );
 }
 
-/** Reviews as a stack: tap or hover to fan out. Skeleton shows first, then the cards reveal. */
+/** Reviews as a stack: tap or hover to fan out. The cards are in the HTML for Google; the skeleton only covers them at first. */
 export function ReviewStack() {
   const [fan, setFan] = useState(false);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setReady(true), 500);
-    return () => clearTimeout(t);
-  }, []);
   // Reviews differ in length, so each card's place comes from its real height
   const cards = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const box = cards.current;
-    if (!box) return;
+    const box = cards.current!;
     const all = [...box.children] as HTMLElement[];
     const ro = new ResizeObserver(() => {
       const first = all[0].offsetHeight;
@@ -99,22 +93,20 @@ export function ReviewStack() {
     });
     all.forEach((el) => ro.observe(el));
     return () => ro.disconnect();
-  }, [ready]);
+  }, []);
   return (
     <div className="stack" data-fan={fan || undefined} onPointerEnter={(e) => e.pointerType === "mouse" && setFan(true)} onPointerLeave={(e) => e.pointerType === "mouse" && setFan(false)}>
-      {!ready && <div className="sk stack-sk" aria-hidden />}
-      {ready && (
-        <div className="stack-cards" ref={cards}>
-          {reviews.map((r, i) => (
-            <figure key={r.name} className="rev" style={{ "--i": i } as React.CSSProperties}>
-              <blockquote>
-                <p>“{r.text}”</p>
-              </blockquote>
-              <figcaption><b>{r.name}</b> · {r.source}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
+      <div className="sk stack-sk" aria-hidden />
+      <div className="stack-cards" ref={cards}>
+        {reviews.map((r, i) => (
+          <figure key={r.name} className="rev" style={{ "--i": i } as React.CSSProperties}>
+            <blockquote>
+              <p>“{r.text}”</p>
+            </blockquote>
+            <figcaption><b>{r.name}</b> · {r.source}</figcaption>
+          </figure>
+        ))}
+      </div>
       <button type="button" className="chip stack-btn" aria-pressed={fan} onClick={() => setFan(!fan)}>{fan ? "Juntar" : "Ver todas"}</button>
     </div>
   );
