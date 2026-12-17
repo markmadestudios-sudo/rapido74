@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Sora, Inter } from "next/font/google";
-import { allowIndexing, site } from "@/lib/site";
+import { allowIndexing, share, site } from "@/lib/site";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/Header";
 import { Consent } from "@/components/Consent";
@@ -8,8 +8,6 @@ import "./globals.css";
 
 const display = Sora({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display", display: "swap" });
 const body = Inter({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-body", display: "swap" });
-
-const share = { url: "/share.png", width: 1200, height: 630, alt: "Rapido 74, taller mecánico de confianza en el Garraf" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

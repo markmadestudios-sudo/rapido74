@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { site } from "@/lib/site";
 import { CarHero } from "@/components/CarHero";
 import { BookingForm } from "@/components/BookingForm";
 import { ReviewStack, Services, Stats, Team } from "@/components/Sections";
+import { Footer } from "@/components/Footer";
 import { Reveal, ScrubText, TextReveal } from "@/components/fx";
 
 export default function Home() {
@@ -48,13 +48,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="foot">
-        <p>© {new Date().getFullYear()} {site.name} · {site.registry}</p>
-        <nav aria-label="Legal">
-          <Link href="/privacidad">Privacidad y cookies</Link>
-          <Link href="/terminos">Términos y condiciones</Link>
-        </nav>
-      </footer>
+      <Footer />
     </>
   );
 }

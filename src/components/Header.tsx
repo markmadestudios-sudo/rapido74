@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { scrollToTop } from "./Providers";
 import { BookButton, MenuIcon } from "./widgets";
 
 const links = [
@@ -13,6 +15,15 @@ const links = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const path = usePathname();
+  // On the home page the logo glides to the top. From any other page it opens the home page, which starts at the top.
+  const toTop = (e: React.MouseEvent) => {
+    setOpen(false);
+    if (path !== "/" || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.replaceState(null, "", "/");
+    scrollToTop();
+  };
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -22,7 +33,7 @@ export function Header() {
 
   return (
     <header className="hdr">
-      <Link href="/" className="logo" aria-label="Rapido 74 Taller, inicio" onClick={() => setOpen(false)}>
+      <Link href="/" className="logo" aria-label="Rapido 74, ir arriba" onClick={toTop}>
         <img src="/logo-header.webp" width={48} height={48} alt="" />
         <span>Rapido <b>74</b></span>
       </Link>

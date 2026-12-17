@@ -23,6 +23,8 @@ export const site = {
   registry: "N.º de inscripción de industria 19572",
 };
 
+export const share = { url: "/share.png", width: 1200, height: 630, alt: "Rapido 74, taller mecánico de confianza en el Garraf" };
+
 // Search engines are blocked until you set ALLOW_INDEXING=true (do this at launch, with real content).
 export const allowIndexing = process.env.ALLOW_INDEXING === "true";
 

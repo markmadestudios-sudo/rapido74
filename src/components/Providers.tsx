@@ -7,11 +7,16 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
+let smooth: Lenis | null = null;
+/** Glide to the top; jump if the visitor prefers less motion. */
+export const scrollToTop = () => (smooth ? smooth.scrollTo(0, { force: true }) : window.scrollTo(0, 0));
+
 /* ---------- Smooth scroll: one driver (the GSAP ticker) feeding ScrollTrigger ---------- */
 function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ autoRaf: false, lerp: 0.12, stopInertiaOnNavigate: true });
+    smooth = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
@@ -19,6 +24,7 @@ function SmoothScroll() {
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
+      smooth = null;
     };
   }, []);
   return null;

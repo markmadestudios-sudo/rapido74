@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { reviews, services, stats, team } from "@/lib/site";
+import { serviceHref } from "@/lib/servicePages";
 import { LearnMore, LikeButton } from "./widgets";
 import { PopNumber, Reveal, Tilt, WordSwap } from "./fx";
 
@@ -23,7 +24,7 @@ export function Services() {
               <p>{s.text}</p>
               <div className="card-foot">
                 <span className="price">{s.from}</span>
-                <LearnMore href="/#contacto">Saber más</LearnMore>
+                <LearnMore href={serviceHref(s.id)}>Saber más<span className="sr-only"> sobre {s.title}</span></LearnMore>
               </div>
             </article>
           </Tilt>

@@ -329,8 +329,8 @@ body:has(.sheet) .fab, body:has(.cookies) .fab { opacity: 0; visibility: hidden;
 .cookies-actions .btn { flex: 1; }
 
 /* ---------- Footer + legal + 404 ---------- */
-.foot { display: grid; gap: 10px; padding: 36px max(var(--pad), calc((100% - 1100px) / 2)) 110px; color: var(--muted); font-weight: 600; }
-.foot nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.foot { display: grid; gap: 18px; padding: 36px max(var(--pad), calc((100% - 1100px) / 2)) 110px; color: var(--muted); font-weight: 600; }
+.foot nav { display: flex; gap: 2px 22px; flex-wrap: wrap; }
 .foot a { color: var(--text); }
 .legal { max-width: 720px; margin: 0 auto; padding: 116px var(--pad) 110px; }
 .legal h1 { font-size: clamp(2rem, 8vw, 3rem); margin: 18px 0 10px; }
@@ -355,6 +355,37 @@ body:has(.sheet) .fab, body:has(.cookies) .fab { opacity: 0; visibility: hidden;
 @keyframes toast-in { from { opacity: 0; transform: translateY(-16px) scale(0.94); } to { opacity: 1; transform: none; } }
 @keyframes toast-out { to { opacity: 0; transform: translateY(-10px) scale(0.94); } }
 
+/* ---------- Service pages ---------- */
+.svc { max-width: 1164px; margin: 0 auto; padding: 100px var(--pad) 90px; }
+.svc h1 { font-size: clamp(2.3rem, 9vw, 4rem); margin-top: 10px; }
+.svc h1 span { display: block; color: var(--accent); font-size: 0.55em; letter-spacing: -0.02em; margin-top: 0.35em; }
+.svc h2 { font-size: clamp(1.7rem, 6vw, 2.3rem); }
+.svc .lead { max-width: 46ch; }
+.svc-top { display: grid; gap: 34px; }
+.svc-top img { display: block; width: 100%; height: auto; border-radius: var(--r); box-shadow: var(--sh-2); }
+.svc-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 26px 0 0; }
+.svc-facts dt { color: var(--muted); font-weight: 600; font-size: 0.9375rem; }
+.svc-facts dd { margin: 2px 0 0; font: 600 1.35rem/1.2 var(--font-d); }
+.svc section, .svc-cols { margin-top: 72px; }
+.svc-cols { display: grid; gap: 56px; }
+.svc-cols section { margin-top: 0; }
+.svc-signs, .svc-steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; font-weight: 600; }
+.svc-signs li, .svc-steps li { position: relative; padding-left: 38px; }
+.svc-signs li::before { content: ""; position: absolute; left: 4px; top: 0.5em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2); }
+.svc-steps { counter-reset: s; }
+.svc-steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0; color: var(--accent); font: 600 1.25rem/1.35 var(--font-d); }
+.svc-note { margin-top: 22px; color: var(--muted); }
+.svc-faq { display: grid; gap: 10px; margin-top: 24px; max-width: 780px; }
+.svc-faq details { background: var(--surface); border-radius: 18px; }
+.svc-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 14px 20px; font-weight: 700; cursor: pointer; list-style: none; }
+.svc-faq summary::-webkit-details-marker { display: none; }
+.svc-faq summary::after { content: "+"; flex: none; color: var(--accent); font: 600 1.6rem/1 var(--font-d); transition: transform 0.3s var(--ease); }
+.svc-faq details[open] summary::after { transform: rotate(45deg); }
+.svc-faq details p { padding: 0 20px 20px; color: var(--muted); max-width: 64ch; }
+.svc-end p { color: var(--muted); margin-top: 14px; max-width: 56ch; }
+.svc-end a[href^="tel"] { white-space: nowrap; }
+.svc .hero-cta { margin-top: 30px; }
+
 /* ---------- Bigger screens ---------- */
 @media (min-width: 760px) {
   :root { --pad: 32px; }
@@ -363,6 +394,9 @@ body:has(.sheet) .fab, body:has(.cookies) .fab { opacity: 0; visibility: hidden;
   .menu-btn { display: none; }
   .grid-s { grid-template-columns: 1fr 1fr; }
   .stats { grid-template-columns: repeat(3, 1fr); }
+  .svc { padding-top: 124px; }
+  .svc-top { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
+  .svc-cols { grid-template-columns: 1fr 1fr; }
   .contact { grid-template-columns: 1fr 1fr; align-items: start; gap: 64px; }
   .toasts { left: auto; right: 24px; justify-items: end; }
   .cookies { left: 24px; right: auto; }
