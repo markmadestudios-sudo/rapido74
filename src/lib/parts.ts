@@ -1,3 +1,5 @@
+import { services } from "./site";
+
 // Systems you can tap on the 3D car. `explode` moves the whole system apart from the body.
 export type PartId = "motor" | "frenos" | "suspension" | "escape" | "bateria" | "luces" | "neumaticos" | "interior";
 
@@ -10,6 +12,9 @@ export type Part = {
   time: string;
   price: string;
 };
+
+// Same price as the service list, so the two never disagree
+const priceOf = (id: string) => services.find((x) => x.id === id)!.from;
 
 export const parts: Record<PartId, Part> = {
   motor: {
@@ -28,7 +33,7 @@ export const parts: Record<PartId, Part> = {
     problem: "Chirridos, pedal blando, vibración al frenar o el coche tira hacia un lado.",
     steps: ["Retiramos la rueda y medimos disco y pastillas", "Sustituimos pastillas (y discos si están por debajo del mínimo)", "Cambiamos el líquido si está degradado", "Prueba de frenada en banco y en carretera"],
     time: "1–2 h",
-    price: "desde 59 € por eje",
+    price: priceOf("frenos"),
   },
   suspension: {
     id: "suspension",
@@ -37,7 +42,7 @@ export const parts: Record<PartId, Part> = {
     problem: "Rebotes, golpes en baches, desgaste raro de neumáticos o el volante vibra.",
     steps: ["Revisión de amortiguadores, rótulas y silentblocks", "Desmontaje del conjunto dañado", "Montaje de la pieza nueva y par de apriete", "Alineación de dirección"],
     time: "2–4 h",
-    price: "desde 79 € por eje",
+    price: priceOf("suspension"),
   },
   escape: {
     id: "escape",
@@ -73,7 +78,7 @@ export const parts: Record<PartId, Part> = {
     problem: "Desgaste desigual, pinchazo, vibración a cierta velocidad o la ITV te lo ha marcado.",
     steps: ["Desmontaje de la rueda", "Reparación o cambio de neumático", "Equilibrado", "Alineación y presión correcta"],
     time: "30–60 min",
-    price: "desde 15 €",
+    price: priceOf("neumaticos"),
   },
   interior: {
     id: "interior",
@@ -82,7 +87,7 @@ export const parts: Record<PartId, Part> = {
     problem: "El aire no enfría, mal olor o ventilación débil.",
     steps: ["Medimos presión del circuito", "Buscamos fugas con tinte UV", "Recarga de gas y cambio del filtro de habitáculo", "Desinfección del circuito"],
     time: "1–2 h",
-    price: "desde 55 €",
+    price: priceOf("aire"),
   },
 };
 

@@ -13,7 +13,7 @@ const share = { url: "/share.png", width: 1200, height: 630, alt: "Rapido 74, ta
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s · ${site.name}` },
+  title: { default: site.title, template: "Rapido74 · %s" },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },

@@ -2,7 +2,7 @@
 export const site = {
   name: "Rapido 74 Taller",
   short: "Rapido 74",
-  title: "Taller mecánico en Sant Pere de Ribes · Rapido 74",
+  title: "Rapido74 · Taller mecánico en Sant Pere de Ribes",
   // Real domain: set NEXT_PUBLIC_SITE_URL. Otherwise the current demo address (Vercel), then a placeholder.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -30,12 +30,12 @@ export const allowIndexing = process.env.ALLOW_INDEXING === "true";
 export const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export const services = [
-  { id: "frenos", title: "Frenos", text: "Pastillas, discos, líquido y revisión completa del circuito.", from: "desde 59 €" },
-  { id: "aceite", title: "Aceite y filtros", text: "Cambio de aceite, filtros y revisión de niveles en menos de una hora.", from: "desde 49 €" },
-  { id: "neumaticos", title: "Neumáticos", text: "Montaje, equilibrado, alineación y reparación de pinchazos.", from: "desde 15 €" },
-  { id: "diagnosis", title: "Diagnosis electrónica", text: "Leemos la centralita y te explicamos qué falla, sin rodeos.", from: "desde 35 €" },
+  { id: "frenos", title: "Frenos", text: "Pastillas, discos, líquido y revisión completa del circuito.", from: "desde 79 €" },
+  { id: "aceite", title: "Aceite y filtros", text: "Cambio de aceite, filtros y revisión de niveles en menos de una hora.", from: "desde 129 €" },
+  { id: "neumaticos", title: "Neumáticos", text: "Montaje, equilibrado, alineación y reparación de pinchazos.", from: "desde 59 €" },
+  { id: "diagnosis", title: "Diagnosis electrónica", text: "Leemos la centralita y te explicamos qué falla, sin rodeos.", from: "desde 57 €" },
   { id: "motor", title: "Motor y distribución", text: "Correa, bomba de agua, juntas y reparaciones de motor.", from: "presupuesto" },
-  { id: "suspension", title: "Suspensión y dirección", text: "Amortiguadores, rótulas, silentblocks y geometría.", from: "desde 79 €" },
+  { id: "suspension", title: "Suspensión y dirección", text: "Amortiguadores, rótulas, silentblocks y geometría.", from: "desde 49 €" },
   { id: "aire", title: "Aire acondicionado", text: "Carga, fugas y desinfección del circuito de climatización.", from: "desde 55 €" },
   { id: "itv", title: "Pre-ITV", text: "Revisamos todo lo que mira la ITV para que pases a la primera.", from: "desde 25 €" },
 ] as const;
